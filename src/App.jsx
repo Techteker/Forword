@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {Search,MapPin,Bell,UserRound,Menu,Bookmark,Share2,Heart,ChevronRight,ArrowUpRight,Wallet,CreditCard,ShieldCheck,TrendingUp,Newspaper,Home,Grid2X2,Gift,Filter,X,Clock,IndianRupee,Landmark,BriefcaseBusiness} from 'lucide-react';
 const stories=[
 {tag:'BUSINESS',time:'12 min ago',title:'India’s digital economy is entering a new phase of growth',desc:'A quick, simple breakdown of the trends shaping businesses, jobs and everyday payments.',source:'Forword Desk',tone:'blue',symbol:'₹'},
@@ -18,6 +18,20 @@ function App(){
  const filtered=useMemo(()=>stories.filter(s=>(category==='All'||s.tag.toLowerCase()===category.toLowerCase()||category==='India')&&((s.title+' '+s.desc).toLowerCase().includes(query.toLowerCase()))),[category,query]);
  const toggleSave=t=>setSaved(v=>v.includes(t)?v.filter(x=>x!==t):[...v,t]);
  const nav=[['Home',Home],['Category',Grid2X2],['Offers',Gift],['Profile',UserRound]];
+ const seoPages={
+  Home:{title:'Forword — India News & Financial Products, Made Simple',description:'Read clear business, market and technology news. Explore credit cards, insurance, savings accounts and investment information with Forword.'},
+  Category:{title:'Compare Financial Products | Forword',description:'Explore credit cards, insurance, savings accounts, investments and demat account information. Understand features, fees and eligibility before deciding.'},
+  Offers:{title:'Financial Offers & Benefits | Forword',description:'Explore featured financial product offers and learn about provider benefits, terms and eligibility on Forword.'},
+  Profile:{title:'Your Forword Profile',description:'Manage your Forword experience and saved news stories.'},
+  Saved:{title:'Saved News Stories | Forword',description:'Find the news stories you saved to read later on Forword.'},
+  News:{title:'Latest News & Updates | Forword',description:'Explore business, markets, technology and personal finance news explained in simple language.'}
+ };
+ useEffect(()=>{
+  const page=seoPages[tab]||seoPages.Home;
+  document.title=page.title;
+  let meta=document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute('content',page.description);
+ },[tab]);
  return <div className="app-shell">
   <header className="topbar"><div className="brand"><button className="icon-btn menu-btn" onClick={()=>setMenu(!menu)}><Menu size={21}/></button><span className="brand-mark">F</span><span>Forword</span></div><div className="location"><MapPin size={15}/> India <span className="online-dot"/></div><div className="top-actions"><button className="icon-btn" aria-label="Notifications"><Bell size={19}/></button><button className="avatar" onClick={()=>setTab('Profile')}>R</button></div></header>
   {menu&&<div className="menu-pop"><button onClick={()=>{setTab('Home');setMenu(false)}}>Home</button><button onClick={()=>{setTab('Category');setMenu(false)}}>Financial products</button><button onClick={()=>{setTab('Offers');setMenu(false)}}>Offers</button></div>}
