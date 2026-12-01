@@ -1,0 +1,16 @@
+{
+  "name": "Forword — News & Financial Products",
+  "short_name": "Forword",
+  "description": "News and financial product information made easier to understand.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fbff",
+  "theme_color": "#a6e6ff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
