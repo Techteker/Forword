@@ -31,6 +31,14 @@ function App(){
   document.title=page.title;
   let meta=document.querySelector('meta[name="description"]');
   if(meta) meta.setAttribute('content',page.description);
+  const ogTitle=document.querySelector('meta[property="og:title"]');
+  const ogDescription=document.querySelector('meta[property="og:description"]');
+  const twitterTitle=document.querySelector('meta[name="twitter:title"]');
+  const twitterDescription=document.querySelector('meta[name="twitter:description"]');
+  if(ogTitle) ogTitle.setAttribute('content',page.title);
+  if(ogDescription) ogDescription.setAttribute('content',page.description);
+  if(twitterTitle) twitterTitle.setAttribute('content',page.title);
+  if(twitterDescription) twitterDescription.setAttribute('content',page.description);
  },[tab]);
  return <div className="app-shell">
   <header className="topbar"><div className="brand"><button className="icon-btn menu-btn" onClick={()=>setMenu(!menu)}><Menu size={21}/></button><span className="brand-mark">F</span><span>Forword</span></div><div className="location"><MapPin size={15}/> India <span className="online-dot"/></div><div className="top-actions"><button className="icon-btn" aria-label="Notifications"><Bell size={19}/></button><button className="avatar" onClick={()=>setTab('Profile')}>R</button></div></header>
