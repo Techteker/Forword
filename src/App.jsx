@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
+import {supabase,isSupabaseConfigured} from './lib/supabase';
 import {Search,MapPin,Bell,UserRound,Menu,Bookmark,Share2,Heart,ChevronRight,ArrowUpRight,Wallet,CreditCard,ShieldCheck,TrendingUp,Newspaper,Home,Grid2X2,Gift,Filter,X,Clock,IndianRupee,Landmark,BriefcaseBusiness,Copy,Users,CheckCircle,ArrowLeft} from 'lucide-react';
 const stories=[
 {tag:'BUSINESS',time:'12 min ago',title:'India’s digital economy is entering a new phase of growth',desc:'A quick, simple breakdown of the trends shaping businesses, jobs and everyday payments.',source:'Forword Desk',tone:'blue',symbol:'₹'},
@@ -15,6 +16,8 @@ const products=[
 const categories=['All','Business','Markets','Technology','India','Personal Finance'];
 function App(){
  const [tab,setTab]=useState('Home'),[category,setCategory]=useState('All'),[query,setQuery]=useState(''),[saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('forword_saved')||'[]')}catch{return []}}),[liked,setLiked]=useState(()=>{try{return JSON.parse(localStorage.getItem('forword_liked')||'[]')}catch{return []}}),[active,setActive]=useState(null),[menu,setMenu]=useState(false),[copied,setCopied]=useState(false);
+ const [session,setSession]=useState(null);
+ useEffect(()=>{if(!isSupabaseConfigured)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,nextSession)=>setSession(nextSession));return ()=>subscription.unsubscribe();},[]);
  const filtered=useMemo(()=>stories.filter(s=>(category==='All'||s.tag.toLowerCase()===category.toLowerCase()||category==='India')&&((s.title+' '+s.desc).toLowerCase().includes(query.toLowerCase()))),[category,query]);
  const toggleSave=t=>setSaved(v=>{const next=v.includes(t)?v.filter(x=>x!==t):[...v,t];localStorage.setItem('forword_saved',JSON.stringify(next));return next});
  const toggleLike=t=>setLiked(v=>{const next=v.includes(t)?v.filter(x=>x!==t):[...v,t];localStorage.setItem('forword_liked',JSON.stringify(next));return next});
