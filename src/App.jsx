@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {Search,MapPin,Bell,UserRound,Menu,Bookmark,Share2,Heart,ChevronRight,ArrowUpRight,Wallet,CreditCard,ShieldCheck,TrendingUp,Newspaper,Home,Grid2X2,Gift,Filter,X,Clock,IndianRupee,Landmark,BriefcaseBusiness,Copy,Users,Share2,CheckCircle,ArrowLeft} from 'lucide-react';
+import {Search,MapPin,Bell,UserRound,Menu,Bookmark,Share2,Heart,ChevronRight,ArrowUpRight,Wallet,CreditCard,ShieldCheck,TrendingUp,Newspaper,Home,Grid2X2,Gift,Filter,X,Clock,IndianRupee,Landmark,BriefcaseBusiness,Copy,Users,CheckCircle,ArrowLeft} from 'lucide-react';
 const stories=[
 {tag:'BUSINESS',time:'12 min ago',title:'India’s digital economy is entering a new phase of growth',desc:'A quick, simple breakdown of the trends shaping businesses, jobs and everyday payments.',source:'Forword Desk',tone:'blue',symbol:'₹'},
 {tag:'MARKETS',time:'38 min ago',title:'Markets today: what investors should watch this week',desc:'The key market signals explained in plain language, without the jargon.',source:'Market Brief',tone:'purple',symbol:'↗'},
