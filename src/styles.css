@@ -13,3 +13,5 @@
 .auth-error{color:#b42318!important;background:#fff1f0;padding:10px 12px;border-radius:10px}
 .product-features{padding-left:20px;color:#53677f;font-size:13px;line-height:1.8}
 .detail-modal .text-link{margin:12px 0}
+
+.referral-product-banner{display:block;width:100%;padding:0;margin:0 0 22px;border:0;border-radius:18px;overflow:hidden;background:transparent;cursor:pointer;line-height:0}.referral-product-banner img{display:block;width:100%;height:auto;object-fit:contain}@media(max-width:760px){.referral-product-banner{margin-bottom:16px;border-radius:14px}}
